@@ -13,7 +13,7 @@ function App() {
         setIsLoading(false);
       })
       .catch((error) => {
-        console.error("Error fetching the dog image:", error);
+        console.error('Error fetching the dog image:', error);
         setIsLoading(false);
       });
   };
@@ -23,33 +23,28 @@ function App() {
   }, []);
 
   return (
-    <div style={{ textAlign: 'center', fontFamily: 'sans-serif', padding: '20px' }}>
-      <h1>Random Dog Generator</h1>
-      {isLoading && <p>Loading...</p>}
-      {dogImage && !isLoading && (
-        <div style={{ margin: '20px 0' }}>
-          <img 
-            src={dogImage} 
-            alt="A Random Dog" 
-            style={{ maxWidth: '100%', maxHeight: '400px', borderRadius: '8px', boxShadow: '0 4px 8px rgba(0,0,0,0.1)' }} 
-          />
+    <div className="container">
+      <h1 className="title">Paws & Tails</h1>
+      <p className="subtitle">Discover adorable random dogs from the Dog CEO API</p>
+      
+      <div className="card">
+        <div className="image-container">
+          {isLoading ? (
+            <div className="loading-box">
+              <div className="spinner"></div>
+              <p className="loading-text">Loading...</p>
+            </div>
+          ) : (
+            dogImage && <img src={dogImage} alt="A Random Dog" className="dog-image" />
+          )}
         </div>
-      )}
-      <div>
+
         <button 
           onClick={fetchDogImage} 
-          style={{ 
-            padding: '10px 20px', 
-            fontSize: '16px', 
-            cursor: 'pointer', 
-            borderRadius: '5px', 
-            backgroundColor: '#007bff', 
-            color: 'white', 
-            border: 'none',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-          }}
+          disabled={isLoading}
+          className="action-button"
         >
-          Get New Dog
+          {isLoading ? 'Fetching...' : 'Show Me Another! 🐾'}
         </button>
       </div>
     </div>
